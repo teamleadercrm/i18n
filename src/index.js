@@ -90,7 +90,13 @@ class Provider extends React.PureComponent<Props, State> {
     formatPlural = intl.formatPlural;
 
     translate = debug ? (id: string) => this.getTranslationId(id) : (id: string, values: ?Object): string => intl.formatMessage({ id: this.getTranslationId(id) }, this.withDefaultValues(values));
-    Translation = props => <FormattedMessage {...props} id={props.id && this.getTranslationId(props.id)} />;
+    Translation = props => (
+      <FormattedMessage
+        {...props}
+        id={props.id && this.getTranslationId(props.id)}
+        values={this.withDefaultValues(props.values)}
+      />
+    );
 
     this.setState({ intl });
   }
