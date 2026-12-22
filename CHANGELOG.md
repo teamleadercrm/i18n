@@ -1,3 +1,9 @@
+## [6.5.1] - 2026-12-22
+
+### Fixed
+
+- `lib` no longer needs a global `regeneratorRuntime`. 6.5.0 threw `ReferenceError: regeneratorRuntime is not defined` on load in browsers.
+
 ## [6.5.0] - 2026-12-21
 
 ### Added
