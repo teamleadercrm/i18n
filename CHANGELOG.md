@@ -1,3 +1,9 @@
+## [6.5.0] - 2026-12-21
+
+### Added
+
+- `defaultValues` prop on `Provider`, merged into the values of every `translate` call and `Translation`. Values passed by the caller take precedence.
+
 ## [6.4.0] - 2022-05-25
 
 ### Added

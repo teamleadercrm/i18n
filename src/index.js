@@ -53,7 +53,8 @@ type Props = {
   locale: ?string,
   debug: ?boolean,
   path: string | (string => string),
-  fallback: ?any
+  fallback: ?any,
+  defaultValues: ?Object,
 };
 
 type State = {
@@ -88,11 +89,25 @@ class Provider extends React.PureComponent<Props, State> {
     formatNumber = intl.formatNumber;
     formatPlural = intl.formatPlural;
 
-    translate = debug ? (id: string) => this.getTranslationId(id) : (id: string, values: ?Object): string => intl.formatMessage({ id: this.getTranslationId(id) }, values);
-    Translation = props => <FormattedMessage {...props} id={props.id && this.getTranslationId(props.id)} />;
+    translate = debug ? (id: string) => this.getTranslationId(id) : (id: string, values: ?Object): string => intl.formatMessage({ id: this.getTranslationId(id) }, this.withDefaultValues(values));
+    Translation = props => (
+      <FormattedMessage
+        {...props}
+        id={props.id && this.getTranslationId(props.id)}
+        values={this.withDefaultValues(props.values)}
+      />
+    );
 
     this.setState({ intl });
   }
+
+  // Read at call time, so a later change to the prop reaches every translation.
+  // Values passed by the caller take precedence over the defaults.
+  withDefaultValues = (values: ?Object): ?Object => {
+    const { defaultValues } = this.props;
+    if (!defaultValues) return values;
+    return { ...defaultValues, ...values };
+  };
 
   getTranslationId = (id: string): string => {
     const { namespace } = this.props;

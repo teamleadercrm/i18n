@@ -94,6 +94,22 @@ const App = () => (
 );
 ```
 
+### `defaultValues`: Object (optional)
+
+Values that are available to every translation, for example names that many messages share. They are merged into the values of every `translate` call and every `Translation`. A value passed by the caller takes precedence over a default with the same name.
+
+```js
+import { Provider as I18nProvider } from '@teamleader/i18n';
+
+const App = () => (
+  <I18nProvider namespace="domains.invoicing" path="/translations/" defaultValues={{ appName: 'Teamleader Focus' }}>
+    <TheRestOfYourApp />
+  </I18nProvider>
+);
+```
+
+With the message `"Welcome to {appName}"`, `translate('welcome')` now returns `Welcome to Teamleader Focus`.
+
 ## License
 
 [MIT](LICENSE).
